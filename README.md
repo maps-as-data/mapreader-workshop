@@ -69,21 +69,17 @@ NB: When testing a different notebook, e.g. the iiif_text_spotting notebook, you
 
     ![Run the first cell of the notebook](images/3-installation-warnings-and-success.png)
 
-7. When you get to the cell that contains the code below, you need to **replace the URL for xyz_yrl=**
-   
+7. Before you get to the first map in the notebook, you need to add **your own XYZ map tiles URL**. The notebook has a section called **Get your own map tiles URL** with a cell like this:
+
 ```
-parent_list = my_maps.list_parents()
-my_maps.explore_patches(
-    parent_list[0],
-    xyz_url="https://geo.nls.uk/mapdata3/os/6inchsecond/{z}/{x}/{y}.png"
-)
+xyz_url = "https://api.maptiler.com/tiles/uk-osgb10k1888/{z}/{x}/{y}.jpg?key=YOUR_KEY"
 ```
 
-- To get the correct URL, go to: https://cloud.maptiler.com/tiles/uk-osgb10k1888/
-- Sign in to Maptiler (with a google account is easiest).
-- Scroll down to **Raster Tiles**
-- Copy the URL for the XYZ tiles that contains _your personal key_. It will look like this: https://api.maptiler.com/tiles/uk-osgb10k1888/{z}/{x}/{y}.jpg?key=dglEpvdF9J7mbW02hf5i
-- Paste this URL into the cell to replace the geo.nls.uk link
+- To get your URL, go to: https://cloud.maptiler.com/tiles/uk-osgb10k1888/
+- Sign in to MapTiler (with a Google account is easiest).
+- Scroll down to **Raster tiles**
+- Copy the URL for the XYZ tiles that contains _your personal key_. It will look like this: `https://api.maptiler.com/tiles/uk-osgb10k1888/{z}/{x}/{y}.jpg?key=YOUR_KEY`
+- Paste this URL into the cell, replacing the placeholder, and run it. The notebook uses `xyz_url` for every map it shows.
 
 #### Optional: Change the runtime type
 
